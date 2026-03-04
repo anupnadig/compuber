@@ -1,65 +1,126 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Cpu, User, Shield, ArrowRight, Activity, Server, Zap } from "lucide-react";
+
+const roles = [
+  {
+    key: "provider",
+    label: "Provider",
+    icon: Cpu,
+    href: "/provider",
+    color: "border-green-200 hover:border-green-400 hover:bg-green-50",
+    iconColor: "text-green-600 bg-green-100",
+    description: "Rent out your idle PC and earn credits",
+    features: [
+      "Toggle your node online / offline",
+      "View assigned jobs in real-time",
+      "Monitor CPU / RAM / GPU usage",
+      "Track earnings history",
+    ],
+  },
+  {
+    key: "consumer",
+    label: "Consumer",
+    icon: User,
+    href: "/consumer",
+    color: "border-blue-200 hover:border-blue-400 hover:bg-blue-50",
+    iconColor: "text-blue-600 bg-blue-100",
+    description: "Submit Docker workloads and run them on provider machines",
+    features: [
+      "Submit jobs with any Docker image",
+      "Watch live job progress & logs",
+      "Cancel running jobs",
+      "Browse your job history",
+    ],
+  },
+  {
+    key: "admin",
+    label: "Service Owner",
+    icon: Shield,
+    href: "/admin",
+    color: "border-purple-200 hover:border-purple-400 hover:bg-purple-50",
+    iconColor: "text-purple-600 bg-purple-100",
+    description: "Monitor and manage the entire marketplace",
+    features: [
+      "System-wide metrics overview",
+      "All providers and their status",
+      "All jobs across consumers",
+      "Health and performance stats",
+    ],
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-10">
+      <div className="text-center space-y-4 py-8">
+        <div className="flex justify-center">
+          <Badge variant="secondary" className="text-sm px-3 py-1 gap-1.5">
+            <Activity className="h-3.5 w-3.5" />
+            Interactive Prototype
+          </Badge>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="text-4xl font-bold tracking-tight">
+          Welcome to <span className="text-blue-600">Compuber</span>
+        </h1>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          A distributed compute marketplace — rent idle PCs to run Docker workloads.
+          Select a role below to explore the prototype.
+        </p>
+        <div className="flex justify-center gap-6 text-sm text-muted-foreground pt-2">
+          <span className="flex items-center gap-1.5"><Server className="h-4 w-4" /> 4 Mock Provider Nodes</span>
+          <span className="flex items-center gap-1.5"><Zap className="h-4 w-4" /> Live Job Simulation</span>
+          <span className="flex items-center gap-1.5"><Activity className="h-4 w-4" /> Real-Time Status Updates</span>
         </div>
-      </main>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {roles.map((role) => {
+          const Icon = role.icon;
+          return (
+            <Link key={role.key} href={role.href}>
+              <Card className={`h-full cursor-pointer transition-all duration-200 ${role.color}`}>
+                <CardHeader>
+                  <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${role.iconColor} mb-2`}>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <CardTitle className="flex items-center justify-between">
+                    {role.label}
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                  </CardTitle>
+                  <CardDescription>{role.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-1.5">
+                    {role.features.map((f) => (
+                      <li key={f} className="text-sm text-muted-foreground flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-current flex-shrink-0" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+
+      <Card className="bg-muted/40">
+        <CardHeader>
+          <CardTitle className="text-base">How the demo works</CardTitle>
+        </CardHeader>
+        <CardContent className="text-sm text-muted-foreground space-y-2">
+          <p>• <strong>Submit a job</strong> as Consumer — the scheduler finds a matching provider node within ~3 seconds.</p>
+          <p>• <strong>Watch the job progress</strong> — status transitions Pending → Assigned → Running → Completed with live logs.</p>
+          <p>• <strong>Switch to Provider</strong> to see the job appear on your node and monitor resource usage.</p>
+          <p>• <strong>Switch to Admin</strong> for a system-wide view of all nodes, jobs, and metrics.</p>
+          <p>• All data is in-memory — refresh the page to reset to the initial state.</p>
+        </CardContent>
+      </Card>
     </div>
   );
 }
